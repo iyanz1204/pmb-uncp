@@ -1,0 +1,18 @@
+name: Simpan Riwayat Traffic Repo
+
+on:
+  schedule:
+    # Berjalan otomatis setiap hari pukul 01:00 UTC (09:00 WITA)
+    - cron: '0 1 * * *'
+  # Memungkinkan dijalankan secara manual kapan saja
+  workflow_dispatch:
+
+jobs:
+  collect-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil dan simpan data traffic
+        uses: jgehrcke/github-repo-stats@v1.4.2
+        with:
+          ghtoken: ${{ secrets.GH_STATS_TOKEN }}
+          ghpagesprefix: https://github.io
